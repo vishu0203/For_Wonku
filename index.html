@@ -1,0 +1,1580 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 24th Birthday,cutie piee!! • Open When Envelope</title>
+
+  <!-- Tailwind CSS for responsive layout and UI utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Elegant stationery typography from Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&amp;family=Inter:wght@300;400;500;600&amp;family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&amp;display=swap" rel="stylesheet">
+
+  <!--
+    =========================================================================
+    EASY CONFIGURATION (You can edit this directly OR use the built-in
+    "Customize & Export" button on the page to edit & download cleanly!)
+    =========================================================================
+  -->
+  <script id="gift-config">
+    window.GIFT_CONFIG = {
+      "recipientName": "Cutie pie",
+      "senderName": "Yours Always, Vishal",
+      "envelopeTitle": "For Mohini",
+      "envelopeSubtitle": "24 OPEN WHEN ENVELOPES • THE INTRO",
+      "cardBadge": "Happy 24th Birthday",
+      "cardHeading": "Happy 24th Birthday,cutie piee!!",
+      "cardMessage": "Even though miles are keeping us apart on your special day, I didn't want your 24th birthday to begin without a piece of my heart in your hands. I've been putting together 24 handwritten 'Open When...' envelopes, one for every year of your wonderful life ,waiting for the moment I see you next.",
+      "cardClosing": "Counting down every day until I can give these to you in person,",
+      "sneakPeekTitle": "24 \"Open When...\" Envelopes Waiting For You",
+      "sneakPeekSubtitle": "Try picking each envelope by clicking on them to see what they say they have inside 😸",
+      "lockedEnvelopeMessage": "A little patience, madam ,this one stays a secret until I'm right there to hand it to you myself.",
+      "lockedEnvelopeSubtext": "Locked until I hand it to you in person",
+      "showCreatorButton": false,
+      "unlockedCount": 14,
+      "envelopeHints": [
+            "Open on your birthday",
+            "Open when you miss me (even if we just saw each other)",
+            "Open when we’ve had a silly argument or are annoyed with each other",
+            "Open when you want to know the exact moment I knew I loved you",
+            "Open when you need a reminder of all the little things I adore about you",
+            "Open when one of us is traveling or we haven't had enough time together",
+            "Open when you want to revisit my favorite memory of us",
+            "Open when you need a good laugh",
+            "Open on the night before you turn 25",
+            "Open when you’ve had a long, exhausting day",
+            "Open when you’re feeling stressed or overwhelmed",
+            "Open when you’re doubting yourself and need a confidence boost",
+            "Open when you’re sick or feeling under the weather",
+            "Open when you can’t fall asleep"
+      ]
+};
+  </script>
+
+  <style id="envelope-styles">
+    :root {
+      --bg-cream: #fdf6ef;
+      --bg-blush: #f4e2d7;
+      --paper-light: #fffcf7;
+      --paper-env: #f6e7da;
+      --paper-env-mid: #eed8c5;
+      --paper-env-dark: #e4c8b1;
+      --gold: #c69c5d;
+      --gold-light: #e7cfa3;
+      --burgundy: #7f1d38;
+      --burgundy-deep: #561023;
+      --ink: #3b2a26;
+      --ink-soft: #6e5750;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Inter", sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at 20% 20%, #fff9f3 0%, #f7e7dc 52%, #edd7cc 100%);
+      overflow-x: hidden;
+    }
+
+    .font-serif-luxury {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    .font-script {
+      font-family: "Dancing Script", cursive;
+    }
+
+    /* Ambient floating sparkles & gentle opening hearts canvases */
+    #ambient-canvas,
+    #hearts-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    #ambient-canvas {
+      z-index: 1;
+    }
+
+    #hearts-canvas {
+      z-index: 40;
+    }
+
+    /* Main stage container */
+    .stage-wrapper {
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem 1rem 4.5rem;
+    }
+
+    /* ================= 3D ENVELOPE SYSTEM ================= */
+    .envelope-scene {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 100%;
+    }
+
+    .envelope-scene.is-dismissed {
+      opacity: 0;
+      transform: translateY(48px) scale(0.92);
+      pointer-events: none;
+      position: absolute;
+    }
+
+    .envelope-float {
+      animation: gentleFloat 4.2s ease-in-out infinite;
+      transition: transform 0.35s ease;
+    }
+
+    .envelope-float.stop-float {
+      animation: none;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-9px);
+      }
+    }
+
+    /* Responsive physical envelope dimensions */
+    .envelope-container {
+      position: relative;
+      width: min(88vw, 430px);
+      aspect-ratio: 1.44 / 1;
+      perspective: 1400px;
+      cursor: pointer;
+      user-select: none;
+      border-radius: 10px;
+      filter: drop-shadow(0 24px 36px rgba(82, 41, 32, 0.19))
+        drop-shadow(0 6px 14px rgba(82, 41, 32, 0.1));
+      transition: filter 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-container:hover:not(.is-opening) {
+      transform: scale(1.018);
+      filter: drop-shadow(0 28px 42px rgba(82, 41, 32, 0.24))
+        drop-shadow(0 8px 18px rgba(198, 156, 93, 0.18));
+    }
+
+    /* Envelope interior base */
+    .envelope-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      background: linear-gradient(160deg, #dfbfa7 0%, #cfa98f 100%);
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Subtle liner texture inside envelope back */
+    .envelope-back::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 240, 215, 0.28) 1px, transparent 1px);
+      background-size: 16px 16px;
+      opacity: 0.55;
+    }
+
+    /* Mini letter tucked inside envelope that slides upward */
+    .letter-peek {
+      position: absolute;
+      left: 5.5%;
+      right: 5.5%;
+      bottom: 6%;
+      height: 86%;
+      background: linear-gradient(180deg, #fffdf9 0%, #fbf3e8 100%);
+      border-radius: 8px;
+      border: 1px solid rgba(198, 156, 93, 0.45);
+      box-shadow: 0 6px 20px rgba(70, 35, 25, 0.14);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 1rem 1.25rem;
+      transform: translateY(0%);
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.8s ease;
+      overflow: hidden;
+    }
+
+    .letter-peek-border {
+      width: 100%;
+      height: 100%;
+      border: 1px solid rgba(198, 156, 93, 0.35);
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 0.7rem;
+      text-align: center;
+    }
+
+    .envelope-container.letter-rising .letter-peek {
+      transform: translateY(-62%);
+      box-shadow: 0 18px 36px rgba(70, 35, 25, 0.22);
+    }
+
+    /* Front envelope pocket (left, right, bottom triangular folds) */
+    .envelope-pocket {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      pointer-events: none;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .pocket-left {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, #f3e0d0 0%, #e7ccb7 100%);
+      clip-path: polygon(0 0, 52% 53%, 0 100%);
+    }
+
+    .pocket-right {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(235deg, #f1ddcc 0%, #e4c7b0 100%);
+      clip-path: polygon(100% 0, 48% 53%, 100% 100%);
+    }
+
+    .pocket-bottom-shadow {
+      position: absolute;
+      inset: 0;
+      filter: drop-shadow(0 -3px 5px rgba(85, 45, 30, 0.11));
+    }
+
+    .pocket-bottom {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #faf0e6 0%, #f1ded0 100%);
+      clip-path: polygon(0 100%, 50% 43%, 100% 100%);
+    }
+
+    /* Subtle stationery text on front pocket */
+    .envelope-front-label {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 8%;
+      z-index: 5;
+      text-align: center;
+      pointer-events: none;
+      padding: 0 1.25rem;
+    }
+
+    /* Top animated 3D flap */
+    .flap-wrapper {
+      position: absolute;
+      inset: 0;
+      z-index: 6;
+      transform-style: preserve-3d;
+      transform-origin: top center;
+      transition: transform 0.88s cubic-bezier(0.4, 0.04, 0.2, 1);
+      pointer-events: none;
+    }
+
+    .envelope-container.flap-open .flap-wrapper {
+      transform: rotateX(180deg);
+    }
+
+    /* Drop flap behind rising letter midway through opening */
+    .envelope-container.flap-behind .flap-wrapper {
+      z-index: 1;
+    }
+
+    .flap-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flap-front-shadow {
+      position: absolute;
+      inset: 0;
+      filter: drop-shadow(0 5px 7px rgba(82, 41, 32, 0.14));
+    }
+
+    .flap-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, #fcf4ec 0%, #f2dfd0 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      border-top-left-radius: 10px;
+      border-top-right-radius: 10px;
+    }
+
+    /* Decorative gold trim along outer edge of flap */
+    .flap-front::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(198, 156, 93, 0.22) 0%, transparent 12%);
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+    }
+
+    /* Rich burgundy & gold patterned inner flap liner */
+    .flap-back {
+      transform: rotateX(180deg);
+    }
+
+    .flap-back-shape {
+      position: absolute;
+      inset: 0;
+      clip-path: polygon(0 0, 100% 0, 50% 58%);
+      background-color: var(--burgundy);
+      background-image:
+        radial-gradient(rgba(231, 207, 163, 0.42) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(231, 207, 163, 0.22) 1px, transparent 1px),
+        linear-gradient(180deg, #8b223e 0%, #5e1227 100%);
+      background-size: 22px 22px, 11px 11px, 100% 100%;
+      background-position: 0 0, 5px 5px, 0 0;
+    }
+
+    /* Handcrafted Burgundy Wax Seal */
+    .wax-seal-btn {
+      position: absolute;
+      top: 56%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 9;
+      width: clamp(64px, 17vw, 80px);
+      height: clamp(64px, 17vw, 80px);
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.4s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: translate(-50%, -50%) scale(1.09);
+    }
+
+    .wax-seal-btn:active {
+      transform: translate(-50%, -50%) scale(0.95);
+    }
+
+    .wax-seal-pulse {
+      position: absolute;
+      inset: -6px;
+      border-radius: 9999px;
+      border: 2px solid rgba(198, 156, 93, 0.55);
+      animation: sealPulse 2.3s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sealPulse {
+      0% {
+        transform: scale(0.92);
+        opacity: 0.75;
+      }
+      100% {
+        transform: scale(1.42);
+        opacity: 0;
+      }
+    }
+
+    .envelope-container.seal-broken .wax-seal-btn {
+      transform: translate(-50%, -50%) scale(1.38) rotate(12deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ================= REVEALED BIRTHDAY CARD ================= */
+    .card-scene {
+      width: 100%;
+      max-width: 720px;
+      opacity: 0;
+      transform: translateY(34px) scale(0.95);
+      transition: opacity 0.85s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .card-scene.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .stationery-card {
+      position: relative;
+      background: linear-gradient(180deg, #fffdf9 0%, #fcf5eb 100%);
+      border-radius: 22px;
+      border: 1px solid rgba(198, 156, 93, 0.42);
+      box-shadow:
+        0 28px 65px rgba(82, 41, 32, 0.14),
+        0 6px 20px rgba(82, 41, 32, 0.06),
+        inset 0 0 0 8px rgba(255, 253, 249, 0.9),
+        inset 0 0 0 9px rgba(198, 156, 93, 0.25);
+    }
+
+    /* Mini 24 Envelopes Sneak Peek */
+    .mini-env-btn {
+      position: relative;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #faf0e5 0%, #f0dccb 100%);
+      border: 1px solid rgba(198, 156, 93, 0.38);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+      overflow: hidden;
+    }
+
+    .mini-env-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--burgundy);
+      box-shadow: 0 8px 16px rgba(127, 29, 56, 0.14);
+    }
+
+    .mini-env-btn.is-active {
+      border-color: var(--burgundy);
+      background: linear-gradient(180deg, #fff8f2 0%, #f5dfd3 100%);
+      box-shadow: 0 0 0 2px rgba(127, 29, 56, 0.22);
+    }
+
+    /* Muted aesthetic styling for locked envelopes (#15-#24) */
+    .mini-env-btn.is-locked {
+      background: linear-gradient(180deg, #f3e8de 0%, #e7d7ca 100%);
+      border-color: rgba(168, 134, 96, 0.32);
+      opacity: 0.88;
+    }
+
+    .mini-env-btn.is-locked:hover {
+      border-color: rgba(127, 29, 56, 0.5);
+      box-shadow: 0 6px 14px rgba(82, 41, 32, 0.1);
+    }
+
+    .mini-env-btn.is-locked.is-active {
+      opacity: 1;
+      border-color: #a47b47;
+      background: linear-gradient(180deg, #f8efe6 0%, #eedccd 100%);
+      box-shadow: 0 0 0 2px rgba(198, 156, 93, 0.3);
+    }
+
+    .mini-env-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 56%;
+      background: linear-gradient(180deg, #fff7ef 0%, #eed7c4 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      border-bottom: 1px solid rgba(198, 156, 93, 0.2);
+    }
+
+    .mini-env-btn.is-locked .mini-env-flap {
+      background: linear-gradient(180deg, #f7ede3 0%, #e4d2c3 100%);
+    }
+
+    /* Gentle fade-in utility */
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-pop {
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Smooth scrollbar for modal */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: rgba(198, 156, 93, 0.45);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Soft floating ambient light & dust motes -->
+  <canvas id="ambient-canvas" aria-hidden="true" width="840" height="1560"></canvas>
+
+  <!-- Gentle slow-moving hearts overlay when envelope opens -->
+  <canvas id="hearts-canvas" aria-hidden="true" width="840" height="1560"></canvas>
+
+  <!-- Subtle Sound Toggle (top-right) -->
+  <button id="sound-toggle" type="button" aria-label="Toggle envelope opening sound" title="Toggle envelope opening sound" class="fixed top-4 right-4 z-30 flex items-center gap-1.5 rounded-full bg-white/75 backdrop-blur-md border border-[#d9be97]/60 px-3 py-2 text-xs font-medium text-[#5c433c] shadow-sm hover:bg-white transition">
+    <span id="sound-icon-on">
+      <svg class="w-4 h-4 text-[#7f1d38]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5z"></path>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07M19.07 4.93a10 10 0 010 14.14"></path>
+      </svg>
+    </span>
+    <span id="sound-icon-off" class="hidden">
+      <svg class="w-4 h-4 text-[#8c756d]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H3v6h3l5 4V5zM23 9l-6 6M17 9l6 6"></path>
+      </svg>
+    </span>
+    <span class="hidden sm:inline" id="sound-label">Sound On</span>
+  </button>
+
+  <!-- MAIN EXPERIENCE STAGE -->
+  <main class="stage-wrapper">
+    <!-- ==================== STAGE 1: THE SEALED ENVELOPE ==================== -->
+    <section id="envelope-stage" class="envelope-scene">
+      <!-- Delicate top greeting -->
+      <div class="text-center mb-7 sm:mb-9 px-4">
+        <p class="text-[11px] sm:text-xs uppercase tracking-[0.28em] text-[#8f6743] font-medium mb-2">
+          Special Delivery • Birthday Edition
+        </p>
+        <h1 class="font-serif-luxury text-2xl sm:text-4xl text-[#3b2a26] font-semibold">
+          You Have a Letter Waiting
+        </h1>
+      </div>
+
+      <!-- 3D Physical Envelope -->
+      <div id="envelope-float" class="envelope-float">
+        <div id="envelope-box" class="envelope-container" role="button" tabindex="0" aria-label="Open your 24th birthday envelope">
+          <!-- Layer 1: Envelope Back -->
+          <div class="envelope-back"></div>
+
+          <!-- Layer 2: Rising Letter Preview inside envelope -->
+          <div class="letter-peek" aria-hidden="true">
+            <div class="letter-peek-border">
+              <span class="text-[10px] tracking-[0.25em] uppercase text-[#a67d46] font-semibold">
+                Chapter 24
+              </span>
+              <p id="peek-heading" class="font-serif-luxury text-base sm:text-lg text-[#7f1d38] font-semibold mt-1 px-2">Happy 24th Birthday</p>
+              <div class="w-10 h-[1px] bg-[#d9be97] my-2"></div>
+              <p class="text-[10px] sm:text-xs text-[#7c655c] px-4 leading-relaxed">
+                24 Open When Envelopes are waiting for you...
+              </p>
+            </div>
+          </div>
+
+          <!-- Layer 3: Envelope Front Pocket (Left, Right, Bottom folds) -->
+          <div class="envelope-pocket">
+            <div class="pocket-left"></div>
+            <div class="pocket-right"></div>
+            <div class="pocket-bottom-shadow">
+              <div class="pocket-bottom"></div>
+            </div>
+
+            <!-- Subtle vintage postage detail on bottom-right -->
+            <div class="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 opacity-55">
+              <svg width="36" height="36" viewBox="0 0 44 44" fill="none">
+                <circle cx="22" cy="22" r="19" stroke="#9e7445" stroke-width="1" stroke-dasharray="3 2"></circle>
+                <circle cx="22" cy="22" r="14" stroke="#9e7445" stroke-width="0.8"></circle>
+                <text x="22" y="21" text-anchor="middle" fill="#8d6236" font-size="8" font-family="Playfair Display, serif" font-weight="700">24TH</text>
+                <text x="22" y="29" text-anchor="middle" fill="#8d6236" font-size="5" letter-spacing="1">WITH LOVE</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Layer 4: Handwritten Address on Envelope Front -->
+          <div class="envelope-front-label">
+            <p id="env-front-title" class="font-script text-2xl sm:text-3xl text-[#4a3029] leading-tight">For Mohini</p>
+            <p id="env-front-subtitle" class="text-[9px] sm:text-[10px] tracking-[0.22em] uppercase text-[#8f6743] mt-1 font-medium">24 OPEN WHEN ENVELOPES • THE INTRO</p>
+          </div>
+
+          <!-- Layer 5: Animated 3D Top Flap -->
+          <div class="flap-wrapper">
+            <div class="flap-face">
+              <div class="flap-front-shadow">
+                <div class="flap-front"></div>
+              </div>
+            </div>
+            <div class="flap-face flap-back">
+              <div class="flap-back-shape"></div>
+            </div>
+          </div>
+
+          <!-- Layer 6: Handcrafted Wax Seal Button -->
+          <button id="wax-seal-btn" type="button" class="wax-seal-btn" aria-label="Tap wax seal to break seal and open envelope">
+            <span class="wax-seal-pulse"></span>
+            <svg viewBox="0 0 100 100" class="w-full h-full drop-shadow-md">
+              <defs>
+                <radialGradient id="waxGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#b22a4d"></stop>
+                  <stop offset="55%" stop-color="#831934"></stop>
+                  <stop offset="100%" stop-color="#530d20"></stop>
+                </radialGradient>
+                <linearGradient id="goldStamp" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#f6e3ba"></stop>
+                  <stop offset="50%" stop-color="#d6ad6e"></stop>
+                  <stop offset="100%" stop-color="#b28342"></stop>
+                </linearGradient>
+              </defs>
+              <!-- Organic hand-poured melted wax silhouette -->
+              <path d="M50 5 C61 4, 72 8, 80 15 C89 23, 95 34, 94 47 C95 59, 91 71, 83 80 C75 89, 64 95, 51 94 C39 96, 26 92, 17 83 C9 74, 5 61, 6 48 C5 35, 11 23, 20 15 C29 8, 39 5, 50 5 Z" fill="url(#waxGrad)"></path>
+              <!-- Gloss highlight rim -->
+              <path d="M23 23 C33 13, 52 10, 68 16" stroke="rgba(255,215,220,0.3)" stroke-width="3" stroke-linecap="round" fill="none"></path>
+              <!-- Inner recessed stamp border -->
+              <circle cx="50" cy="50" r="31" fill="none" stroke="rgba(45, 5, 15, 0.45)" stroke-width="3"></circle>
+              <circle cx="50" cy="50" r="29" fill="none" stroke="url(#goldStamp)" stroke-width="1.3" stroke-dasharray="2 1.5"></circle>
+              <!-- Embossed 24 + Heart -->
+              <text x="50" y="54" text-anchor="middle" fill="url(#goldStamp)" font-family="Playfair Display, Georgia, serif" font-size="27" font-weight="700">
+                24
+              </text>
+              <path d="M50 67 C50 67, 44 62.8, 44 59.5 C44 57.8, 45.4 56.6, 47 56.6 C48.2 56.6, 49.3 57.3, 50 58.3 C50.7 57.3, 51.8 56.6, 53 56.6 C54.6 56.6, 56 57.8, 56 59.5 C56 62.8, 50 67, 50 67 Z" fill="url(#goldStamp)"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Inviting tap prompt -->
+      <div class="mt-8 text-center">
+        <button id="open-prompt-btn" type="button" class="inline-flex items-center gap-2 rounded-full bg-white/75 backdrop-blur-sm border border-[#d9be97]/70 px-5 py-2.5 text-sm font-medium text-[#6c4b41] shadow-sm hover:bg-white hover:text-[#7f1d38] transition">
+          <span class="w-2 h-2 rounded-full bg-[#8f203d] animate-pulse"></span>
+          <span>Tap the wax seal to open</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: THE REVEALED CARD ==================== -->
+    <section id="card-stage" class="card-scene hidden" aria-live="polite">
+      <article class="stationery-card p-6 sm:p-10 md:p-12">
+        <!-- Decorative Gold Badge -->
+        <div class="flex justify-center mb-4">
+          <span id="card-badge-el" class="inline-flex items-center gap-2 rounded-full bg-[#7f1d38]/10 border border-[#7f1d38]/20 px-4 py-1 text-[11px] uppercase tracking-[0.22em] font-semibold text-[#7f1d38]">Happy 24th Birthday</span>
+        </div>
+
+        <!-- Card Headline -->
+        <h2 id="card-heading-el" class="font-serif-luxury text-center text-3xl sm:text-4xl md:text-[2.6rem] leading-tight text-[#3b2a26] font-semibold">Happy 24th Birthday,cutie piee!!</h2>
+
+        <!-- Elegant Gold Ornamental Divider -->
+        <div class="flex items-center justify-center gap-3 my-5">
+          <span class="h-[1px] w-14 sm:w-20 bg-gradient-to-r from-transparent to-[#c69c5d]"></span>
+          <svg class="w-4 h-4 text-[#c69c5d]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+          </svg>
+          <span class="h-[1px] w-14 sm:w-20 bg-gradient-to-l from-transparent to-[#c69c5d]"></span>
+        </div>
+
+        <!-- Heartfelt Birthday Message -->
+        <p id="card-message-el" class="text-center text-sm sm:text-base leading-relaxed text-[#5c463f] max-w-xl mx-auto mb-8">Even though miles are keeping us apart on your special day, I didn't want your 24th birthday to begin without a piece of my heart in your hands. I've been putting together 24 handwritten 'Open When...' envelopes, one for every year of your wonderful life ,waiting for the moment I see you next.</p>
+
+        <!-- 24 OPEN WHEN ENVELOPES SNEAK PEEK (First 14 Unlocked, Last 10 Locked) -->
+        <div class="rounded-2xl bg-[#f9efe4]/80 border border-[#e3cca8]/70 p-4 sm:p-6 mb-8">
+          <div class="text-center mb-4">
+            <h3 id="sneak-peek-title-el" class="font-serif-luxury text-lg sm:text-xl font-semibold text-[#3b2a26]">24 "Open When..." Envelopes Waiting For You</h3>
+            <p id="sneak-peek-subtitle-el" class="text-xs sm:text-sm text-[#765c53] mt-1.5 max-w-lg mx-auto leading-relaxed">Try picking each envelope by clicking on them to see what they say they have inside 😸</p>
+          </div>
+
+          <!-- Active Hint / Locked Envelope Display Box -->
+          <div id="hint-banner" class="mb-4 rounded-xl bg-white/90 border border-[#d6b68a] px-4 py-3 text-center shadow-sm animate-pop hidden">
+            <span id="hint-number" class="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#7f1d38] block">ENVELOPE 03 OF 24 • SNEAK PEEK</span>
+            <p id="hint-text" class="font-serif-luxury italic text-base sm:text-lg text-[#3b2a26] mt-0.5">"Open when we’ve had a silly argument or are annoyed with each other"</p>
+            <span id="hint-subtext" class="text-[11px] text-[#8d736a] mt-1 block">Sealed in real life until I hand it to you</span>
+          </div>
+
+          <!-- 24 Miniature Envelopes Grid -->
+          <div id="mini-envelopes-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2.5"></div>
+        </div>
+
+        <!-- Handwritten Closing & Signature -->
+        <div class="text-center pt-1 pb-2">
+          <p id="card-closing-el" class="text-sm text-[#6b534b] italic">Counting down every day until I can give these to you in person,</p>
+          <p id="card-sender-el" class="font-script text-3xl sm:text-4xl text-[#7f1d38] mt-1">Yours Always, Vishal</p>
+        </div>
+
+        <!-- Replay / Close Envelope Action -->
+        <div class="mt-7 pt-5 border-t border-[#e5d0b3]/70 flex flex-wrap items-center justify-center gap-3">
+          <button id="replay-btn" type="button" class="inline-flex items-center gap-2 rounded-full border border-[#d5b78c] bg-white/80 px-4 py-2 text-xs sm:text-sm font-medium text-[#64483f] hover:bg-[#7f1d38] hover:text-white hover:border-[#7f1d38] transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+            </svg>
+            <span>Fold Envelope &amp; Replay</span>
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- ==================== CREATOR CUSTOMIZE & SETUP BUTTON ==================== -->
+  <!-- Automatically hidden in the final downloaded file you send to her! -->
+  <button id="creator-trigger" type="button" class="fixed bottom-4 right-4 z-30 flex items-center gap-2 rounded-full bg-[#3b2a26] text-[#fff8f0] px-4 py-2.5 text-xs sm:text-sm font-medium shadow-lg hover:bg-[#7f1d38] transition hidden">
+    <svg class="w-4 h-4 text-[#e7cfa3]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
+    </svg>
+    <span>Customize &amp; Export</span>
+  </button>
+
+  <!-- ==================== CREATOR STUDIO MODAL ==================== -->
+  <div id="creator-modal" class="fixed inset-0 z-50 items-center justify-center bg-black/55 backdrop-blur-sm p-3 sm:p-5 hidden" role="dialog" aria-modal="true" aria-labelledby="creator-modal-title">
+    <div class="w-full max-w-2xl max-h-[90dvh] flex flex-col rounded-2xl bg-[#fffcf8] border border-[#dfc49b] shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-5 py-4 bg-[#f7eadc] border-b border-[#e4cca8]">
+        <div>
+          <h2 id="creator-modal-title" class="font-serif-luxury text-lg sm:text-xl font-semibold text-[#3b2a26]">
+            Customize Your Gift &amp; Export Final File
+          </h2>
+          <p class="text-xs text-[#725950]">
+            Personalize every piece of text, preview it live, then download the clean file to share.
+          </p>
+        </div>
+        <button id="close-creator-modal" type="button" aria-label="Close customize panel" class="p-2 rounded-full text-[#6c5249] hover:bg-black/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Scrollable Body -->
+      <div class="p-5 overflow-y-auto custom-scroll space-y-5 text-sm">
+        <!-- Section 1: Personalize Names & Letter -->
+        <div class="space-y-3">
+          <h3 class="font-semibold text-[#3b2a26] text-sm">1. Personalize Names &amp; Letter</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="input-recipient" class="block text-xs font-medium text-[#5c453e] mb-1">Her Name</label>
+              <input id="input-recipient" type="text" class="w-full rounded-lg border border-[#d6ba91] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7f1d38]/40">
+            </div>
+            <div>
+              <label for="input-sender" class="block text-xs font-medium text-[#5c453e] mb-1">Your Name / Sign-off</label>
+              <input id="input-sender" type="text" class="w-full rounded-lg border border-[#d6ba91] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7f1d38]/40">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="input-env-title" class="block text-xs font-medium text-[#5c453e] mb-1">Front of Envelope Title</label>
+              <input id="input-env-title" type="text" class="w-full rounded-lg border border-[#d6ba91] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7f1d38]/40">
+            </div>
+            <div>
+              <label for="input-card-heading" class="block text-xs font-medium text-[#5c453e] mb-1">Birthday Card Heading</label>
+              <input id="input-card-heading" type="text" class="w-full rounded-lg border border-[#d6ba91] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7f1d38]/40">
+            </div>
+          </div>
+
+          <div>
+            <label for="input-card-message" class="block text-xs font-medium text-[#5c453e] mb-1">Introduction Message</label>
+            <textarea id="input-card-message" rows="4" class="w-full rounded-lg border border-[#d6ba91] bg-white px-3 py-2 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#7f1d38]/40"></textarea>
+          </div>
+
+          <div>
+            <label for="input-card-closing" class="block text-xs font-medium text-[#5c453e] mb-1">Closing Line</label>
+            <input id="input-card-closing" type="text" class="w-full rounded-lg border border-[#d6ba91] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7f1d38]/40">
+          </div>
+        </div>
+
+        <!-- Section 2: Customize 24 Open When Section Texts -->
+        <div class="rounded-xl bg-[#f9efe4] border border-[#e3caa5] p-4 space-y-3">
+          <h3 class="font-semibold text-[#7f1d38] text-sm">2. Customize Open When &amp; Locked Envelopes Text</h3>
+
+          <div>
+            <label for="input-sneak-subtitle" class="block text-xs font-medium text-[#5c453e] mb-1">
+              Note Above the 24 Envelopes (Explaining 14 Visible &amp; 10 Locked)
+            </label>
+            <textarea id="input-sneak-subtitle" rows="3" class="w-full rounded-lg border border-[#d6ba91] bg-white px-3 py-2 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#7f1d38]/40"></textarea>
+          </div>
+
+          <div>
+            <label for="input-locked-msg" class="block text-xs font-medium text-[#5c453e] mb-1">
+              Message Shown When She Clicks a Locked Envelope (#15–#24)
+            </label>
+            <input id="input-locked-msg" type="text" class="w-full rounded-lg border border-[#d6ba91] bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7f1d38]/40">
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal Footer Actions -->
+      <div class="px-5 py-4 bg-[#f7eadc] border-t border-[#e4cca8] flex flex-wrap items-center justify-between gap-2">
+        <button id="apply-preview-btn" type="button" class="rounded-xl border border-[#c69c5d] bg-white px-4 py-2 text-xs sm:text-sm font-medium text-[#4c3731] hover:bg-[#fdf6ef] transition">
+          Apply &amp; Preview Live
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="copy-final-html-btn" type="button" class="rounded-xl border border-[#7f1d38]/40 bg-white px-3.5 py-2 text-xs sm:text-sm font-medium text-[#7f1d38] hover:bg-[#7f1d38]/10 transition">
+            Copy Final HTML
+          </button>
+          <button id="download-final-html-btn" type="button" class="rounded-xl bg-[#7f1d38] px-4 py-2 text-xs sm:text-sm font-semibold text-white shadow-sm hover:bg-[#5e1227] transition">
+            Download Final index.html
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Non-Blocking Toast Notification (replaces alert) -->
+  <div id="toast-box" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] max-w-md w-[90vw] rounded-xl bg-[#3b2a26] text-[#fff8f0] px-4 py-3 text-xs sm:text-sm text-center shadow-xl border border-[#c69c5d]/50 animate-pop hidden" role="status"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         STATE & REFERENCES
+      ===================================================================== */
+      const state = {
+        config: JSON.parse(JSON.stringify(window.GIFT_CONFIG || {})),
+        isOpened: false,
+        isAnimating: false,
+        soundEnabled: true,
+        activeHintIndex: -1
+      };
+
+      const el = {
+        envelopeStage: document.getElementById("envelope-stage"),
+        envelopeFloat: document.getElementById("envelope-float"),
+        envelopeBox: document.getElementById("envelope-box"),
+        waxSealBtn: document.getElementById("wax-seal-btn"),
+        openPromptBtn: document.getElementById("open-prompt-btn"),
+        cardStage: document.getElementById("card-stage"),
+        replayBtn: document.getElementById("replay-btn"),
+
+        peekHeading: document.getElementById("peek-heading"),
+        envFrontTitle: document.getElementById("env-front-title"),
+        envFrontSubtitle: document.getElementById("env-front-subtitle"),
+        cardBadge: document.getElementById("card-badge-el"),
+        cardHeading: document.getElementById("card-heading-el"),
+        cardMessage: document.getElementById("card-message-el"),
+        cardClosing: document.getElementById("card-closing-el"),
+        cardSender: document.getElementById("card-sender-el"),
+        sneakPeekTitle: document.getElementById("sneak-peek-title-el"),
+        sneakPeekSubtitle: document.getElementById("sneak-peek-subtitle-el"),
+
+        miniGrid: document.getElementById("mini-envelopes-grid"),
+        hintBanner: document.getElementById("hint-banner"),
+        hintNumber: document.getElementById("hint-number"),
+        hintText: document.getElementById("hint-text"),
+        hintSubtext: document.getElementById("hint-subtext"),
+
+        soundToggle: document.getElementById("sound-toggle"),
+        soundIconOn: document.getElementById("sound-icon-on"),
+        soundIconOff: document.getElementById("sound-icon-off"),
+        soundLabel: document.getElementById("sound-label"),
+
+        creatorTrigger: document.getElementById("creator-trigger"),
+        creatorModal: document.getElementById("creator-modal"),
+        closeCreatorModal: document.getElementById("close-creator-modal"),
+
+        inputRecipient: document.getElementById("input-recipient"),
+        inputSender: document.getElementById("input-sender"),
+        inputEnvTitle: document.getElementById("input-env-title"),
+        inputCardHeading: document.getElementById("input-card-heading"),
+        inputCardMessage: document.getElementById("input-card-message"),
+        inputCardClosing: document.getElementById("input-card-closing"),
+        inputSneakSubtitle: document.getElementById("input-sneak-subtitle"),
+        inputLockedMsg: document.getElementById("input-locked-msg"),
+
+        applyPreviewBtn: document.getElementById("apply-preview-btn"),
+        copyFinalHtmlBtn: document.getElementById("copy-final-html-btn"),
+        downloadFinalHtmlBtn: document.getElementById("download-final-html-btn"),
+        toastBox: document.getElementById("toast-box")
+      };
+
+      /* =====================================================================
+         TOAST NOTIFICATION HELPER
+      ===================================================================== */
+      let toastTimer = null;
+      function showToast(message, durationMs = 3600) {
+        clearTimeout(toastTimer);
+        el.toastBox.textContent = message;
+        el.toastBox.classList.remove("hidden");
+        el.toastBox.classList.add("animate-pop");
+        toastTimer = setTimeout(() => {
+          el.toastBox.classList.add("hidden");
+          el.toastBox.classList.remove("animate-pop");
+        }, durationMs);
+      }
+
+      /* =====================================================================
+         REALISTIC PAPER ENVELOPE OPENING SOUND (WEB AUDIO API)
+         Synthesizes: (1) wax seal unstick, (2) crisp paper flap unfolding,
+         and (3) cardstock letter gently sliding out of the pocket.
+      ===================================================================== */
+      function playEnvelopeOpenSound() {
+        if (!state.soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+
+          // Helper to create shaped pink-ish noise buffer for realistic paper texture
+          function createPaperNoiseBuffer(durationSec, crackleIntensity) {
+            const len = Math.floor(ctx.sampleRate * durationSec);
+            const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+            const output = buffer.getChannelData(0);
+            let b0 = 0, b1 = 0, b2 = 0;
+            for (let i = 0; i < len; i++) {
+              const white = Math.random() * 2 - 1;
+              b0 = 0.997 * b0 + white * 0.029;
+              b1 = 0.985 * b1 + white * 0.032;
+              b2 = 0.950 * b2 + white * 0.048;
+              let sample = (b0 + b1 + b2 + white * 0.14) * 0.45;
+              // Subtle micro-crackle of thick linen stationery paper
+              if (crackleIntensity > 0 && Math.random() < crackleIntensity) {
+                sample += (Math.random() * 2 - 1) * 0.35;
+              }
+              output[i] = sample;
+            }
+            return buffer;
+          }
+
+          // 1. Subtle wax seal unstick click (t = 0.02s)
+          const sealSrc = ctx.createBufferSource();
+          sealSrc.buffer = createPaperNoiseBuffer(0.06, 0.015);
+          const sealFilter = ctx.createBiquadFilter();
+          sealFilter.type = "bandpass";
+          sealFilter.frequency.setValueAtTime(650, now + 0.02);
+          sealFilter.Q.setValueAtTime(2.2, now + 0.02);
+          const sealGain = ctx.createGain();
+          sealGain.gain.setValueAtTime(0.0001, now + 0.02);
+          sealGain.gain.linearRampToValueAtTime(0.22, now + 0.032);
+          sealGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+          sealSrc.connect(sealFilter);
+          sealFilter.connect(sealGain);
+          sealGain.connect(ctx.destination);
+          sealSrc.start(now + 0.02);
+
+          // 2. Crisp paper flap peeling & folding open (t = 0.18s -> 0.64s)
+          const flapSrc = ctx.createBufferSource();
+          flapSrc.buffer = createPaperNoiseBuffer(0.48, 0.008);
+          const flapFilter = ctx.createBiquadFilter();
+          flapFilter.type = "bandpass";
+          flapFilter.frequency.setValueAtTime(950, now + 0.18);
+          flapFilter.frequency.exponentialRampToValueAtTime(2600, now + 0.38);
+          flapFilter.frequency.exponentialRampToValueAtTime(1150, now + 0.64);
+          flapFilter.Q.setValueAtTime(0.9, now + 0.18);
+
+          const flapHighShelf = ctx.createBiquadFilter();
+          flapHighShelf.type = "highpass";
+          flapHighShelf.frequency.setValueAtTime(420, now + 0.18);
+
+          const flapGain = ctx.createGain();
+          flapGain.gain.setValueAtTime(0.0001, now + 0.18);
+          flapGain.gain.linearRampToValueAtTime(0.26, now + 0.28);
+          flapGain.gain.linearRampToValueAtTime(0.18, now + 0.44);
+          flapGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+
+          flapSrc.connect(flapFilter);
+          flapFilter.connect(flapHighShelf);
+          flapHighShelf.connect(flapGain);
+          flapGain.connect(ctx.destination);
+          flapSrc.start(now + 0.18);
+
+          // 3. Smooth cardstock letter sliding out of the envelope pocket (t = 0.60s -> 1.24s)
+          const slideSrc = ctx.createBufferSource();
+          slideSrc.buffer = createPaperNoiseBuffer(0.66, 0.002);
+          const slideFilter = ctx.createBiquadFilter();
+          slideFilter.type = "bandpass";
+          slideFilter.frequency.setValueAtTime(1400, now + 0.60);
+          slideFilter.frequency.linearRampToValueAtTime(2900, now + 0.92);
+          slideFilter.frequency.linearRampToValueAtTime(1750, now + 1.24);
+          slideFilter.Q.setValueAtTime(1.15, now + 0.60);
+
+          const slideGain = ctx.createGain();
+          slideGain.gain.setValueAtTime(0.0001, now + 0.60);
+          slideGain.gain.linearRampToValueAtTime(0.20, now + 0.78);
+          slideGain.gain.linearRampToValueAtTime(0.14, now + 1.02);
+          slideGain.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+
+          slideSrc.connect(slideFilter);
+          slideFilter.connect(slideGain);
+          slideGain.connect(ctx.destination);
+          slideSrc.start(now + 0.60);
+        } catch (err) {
+          // Gracefully ignore if browser restricts audio playback
+        }
+      }
+
+      /* =====================================================================
+         AMBIENT FLOATING GOLDEN SPARKLES (BACKGROUND CANVAS)
+      ===================================================================== */
+      const ambientCanvas = document.getElementById("ambient-canvas");
+      const ambientCtx = ambientCanvas.getContext("2d");
+      let sparkles = [];
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        [ambientCanvas, heartsCanvas].forEach((c) => {
+          c.width = Math.floor(window.innerWidth * dpr);
+          c.height = Math.floor(window.innerHeight * dpr);
+          const ctx = c.getContext("2d");
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        });
+        initSparkles();
+      }
+
+      function initSparkles() {
+        const count = Math.min(42, Math.max(18, Math.floor(window.innerWidth / 32)));
+        sparkles = Array.from({ length: count }, () => ({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: 1.2 + Math.random() * 2.6,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: -0.15 - Math.random() * 0.28,
+          alpha: 0.15 + Math.random() * 0.45,
+          phase: Math.random() * Math.PI * 2,
+          isGold: Math.random() > 0.35
+        }));
+      }
+
+      function animateAmbient() {
+        ambientCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const s of sparkles) {
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += 0.02;
+
+          if (s.y < -12) {
+            s.y = window.innerHeight + 12;
+            s.x = Math.random() * window.innerWidth;
+          }
+          if (s.x < -12) s.x = window.innerWidth + 12;
+          if (s.x > window.innerWidth + 12) s.x = -12;
+
+          const twinkle = s.alpha * (0.65 + 0.35 * Math.sin(s.phase));
+          ambientCtx.beginPath();
+          ambientCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ambientCtx.fillStyle = s.isGold
+            ? `rgba(212, 168, 102, ${twinkle})`
+            : `rgba(180, 76, 104, ${twinkle * 0.7})`;
+          ambientCtx.fill();
+        }
+        requestAnimationFrame(animateAmbient);
+      }
+
+      /* =====================================================================
+         ELEGANT SLOW-MOVING FLOATING HEARTS (FOREGROUND CANVAS)
+         Replaces confetti with calm, aesthetic, rose-gold & burgundy hearts
+         gently drifting upward as the envelope opens.
+      ===================================================================== */
+      const heartsCanvas = document.getElementById("hearts-canvas");
+      const heartsCtx = heartsCanvas.getContext("2d");
+      let floatingHearts = [];
+      let heartsRunning = false;
+
+      function launchFloatingHearts() {
+        // Palette tailored strictly to the warm blush, rose-gold & burgundy theme
+        const palette = [
+          "#8f2440", // soft burgundy
+          "#b54a63", // dusty rose wine
+          "#cf7f8e", // romantic petal pink
+          "#c69c5d", // antique gold
+          "#dfa89f"  // warm blush
+        ];
+
+        const centerX = window.innerWidth / 2;
+        const spreadX = Math.min(window.innerWidth * 0.72, 420);
+        const startY = window.innerHeight * 0.56;
+
+        floatingHearts = [];
+        const totalHearts = 24;
+
+        for (let i = 0; i < totalHearts; i++) {
+          // Stagger release gently so hearts flow naturally rather than exploding
+          const delayFrames = Math.floor(i * 4.5 + Math.random() * 14);
+          floatingHearts.push({
+            baseX: centerX + (Math.random() - 0.5) * spreadX,
+            x: centerX,
+            y: startY + (Math.random() - 0.5) * 90,
+            vy: -(0.55 + Math.random() * 0.65), // slow, graceful upward drift
+            swayAmp: 14 + Math.random() * 24,
+            swaySpeed: 0.012 + Math.random() * 0.012,
+            phase: Math.random() * Math.PI * 2,
+            size: 7 + Math.random() * 9,
+            color: palette[Math.floor(Math.random() * palette.length)],
+            isOutline: Math.random() > 0.68,
+            tilt: (Math.random() - 0.5) * 0.28,
+            maxAlpha: 0.38 + Math.random() * 0.34,
+            alpha: 0,
+            age: -delayFrames,
+            life: 240 + Math.floor(Math.random() * 110) // ~4 to 6 seconds smooth glide
+          });
+        }
+
+        if (!heartsRunning) {
+          heartsRunning = true;
+          requestAnimationFrame(stepFloatingHearts);
+        }
+      }
+
+      function drawGracefulHeart(ctx, size, isOutline) {
+        ctx.beginPath();
+        const s = size;
+        ctx.moveTo(0, s * 0.38);
+        ctx.bezierCurveTo(-s * 1.1, -s * 0.35, -s * 0.68, -s * 1.18, 0, -s * 0.45);
+        ctx.bezierCurveTo(s * 0.68, -s * 1.18, s * 1.1, -s * 0.35, 0, s * 0.38);
+        ctx.closePath();
+
+        if (isOutline) {
+          ctx.lineWidth = 1.3;
+          ctx.stroke();
+        } else {
+          ctx.fill();
+        }
+      }
+
+      function stepFloatingHearts() {
+        heartsCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        let activeCount = 0;
+
+        for (const h of floatingHearts) {
+          h.age += 1;
+
+          // Still waiting for staggered start
+          if (h.age < 0) {
+            activeCount++;
+            continue;
+          }
+
+          if (h.age <= h.life) {
+            activeCount++;
+            h.y += h.vy;
+            h.phase += h.swaySpeed;
+            h.x = h.baseX + Math.sin(h.phase) * h.swayAmp;
+
+            // Smooth fade-in (first 20%) and delicate fade-out (last 35%)
+            const progress = h.age / h.life;
+            if (progress < 0.2) {
+              h.alpha = h.maxAlpha * (progress / 0.2);
+            } else if (progress > 0.65) {
+              h.alpha = h.maxAlpha * Math.max(0, 1 - (progress - 0.65) / 0.35);
+            } else {
+              h.alpha = h.maxAlpha;
+            }
+
+            heartsCtx.save();
+            heartsCtx.globalAlpha = h.alpha;
+            heartsCtx.translate(h.x, h.y);
+            heartsCtx.rotate(h.tilt + Math.sin(h.phase) * 0.1);
+            heartsCtx.fillStyle = h.color;
+            heartsCtx.strokeStyle = h.color;
+            drawGracefulHeart(heartsCtx, h.size, h.isOutline);
+            heartsCtx.restore();
+          }
+        }
+
+        if (activeCount > 0) {
+          requestAnimationFrame(stepFloatingHearts);
+        } else {
+          heartsRunning = false;
+          heartsCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        }
+      }
+
+      /* =====================================================================
+         RENDER CONTENT & 24 MINI ENVELOPES (14 UNLOCKED + 10 LOCKED)
+      ===================================================================== */
+      function renderAllText() {
+        const c = state.config;
+        document.title = `${c.cardHeading || "Happy 24th Birthday"} • Open When Envelope`;
+
+        el.peekHeading.textContent = c.cardBadge || "Happy 24th Birthday";
+        el.envFrontTitle.textContent = c.envelopeTitle || "For You, On Your 24th";
+        el.envFrontSubtitle.textContent = c.envelopeSubtitle || "24 OPEN WHEN ENVELOPES • THE INTRO";
+
+        el.cardBadge.textContent = c.cardBadge || "Happy 24th Birthday";
+        el.cardHeading.textContent = c.cardHeading || `Happy 24th Birthday, ${c.recipientName || "My Love"}`;
+        el.cardMessage.textContent = c.cardMessage || "";
+        el.cardClosing.textContent = c.cardClosing || "";
+        el.cardSender.textContent = c.senderName || "Yours Always";
+
+        el.sneakPeekTitle.textContent =
+          c.sneakPeekTitle || '24 "Open When..." Envelopes Waiting For You';
+        el.sneakPeekSubtitle.textContent =
+          c.sneakPeekSubtitle ||
+          "For now, you can peek at the first 14 envelopes below. The remaining 10 are keeping their secrets a little longer — you'll only get to see them when I'm back to hand them to you in person.";
+
+        if (c.showCreatorButton === false) {
+          el.creatorTrigger.classList.add("hidden");
+        } else {
+          el.creatorTrigger.classList.remove("hidden");
+        }
+      }
+
+      function renderMiniEnvelopes() {
+        const hints = Array.isArray(state.config.envelopeHints)
+          ? state.config.envelopeHints
+          : [];
+        const unlockedCount = Number.isInteger(state.config.unlockedCount)
+          ? state.config.unlockedCount
+          : 14;
+
+        el.miniGrid.innerHTML = "";
+
+        for (let i = 0; i < 24; i++) {
+          const num = String(i + 1).padStart(2, "0");
+          const isUnlocked = i < unlockedCount;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `mini-env-btn h-14 sm:h-16 flex flex-col items-center justify-end pb-2 px-1 ${
+            isUnlocked ? "" : "is-locked"
+          }`;
+          btn.setAttribute(
+            "aria-label",
+            isUnlocked ? `Envelope ${i + 1} sneak peek` : `Envelope ${i + 1} locked`
+          );
+
+          if (isUnlocked) {
+            btn.innerHTML = `
+              <span class="mini-env-flap"></span>
+              <span class="relative z-10 w-4 h-4 rounded-full bg-[#7f1d38] border border-[#e7cfa3]/70 flex items-center justify-center mb-0.5 shadow-sm">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#e7cfa3]"></span>
+              </span>
+              <span class="relative z-10 text-[10px] font-semibold tracking-wider text-[#5b423b]">#${num}</span>
+            `;
+          } else {
+            // Aesthetic antique-gold lock icon for envelopes #15 through #24
+            btn.innerHTML = `
+              <span class="mini-env-flap"></span>
+              <span class="relative z-10 w-5 h-5 rounded-full bg-[#e9d7c6]/90 border border-[#b89262]/60 flex items-center justify-center mb-0.5 shadow-sm">
+                <svg class="w-3 h-3 text-[#7b5835]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="5" y="11" width="14" height="10" rx="2" ry="2"></rect>
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 11V7a4 4 0 018 0v4"></path>
+                </svg>
+              </span>
+              <span class="relative z-10 text-[10px] font-semibold tracking-wider text-[#846a5d]">#${num}</span>
+            `;
+          }
+
+          btn.addEventListener("click", () => {
+            // Update active visual state
+            el.miniGrid.querySelectorAll(".mini-env-btn").forEach((b) =>
+              b.classList.remove("is-active")
+            );
+            btn.classList.add("is-active");
+
+            if (isUnlocked) {
+              const hint = hints[i] || `Open when... Envelope #${i + 1}`;
+              el.hintNumber.textContent = `ENVELOPE ${num} OF 24 • SNEAK PEEK`;
+              el.hintText.textContent = `"${hint}"`;
+              el.hintSubtext.textContent = "Sealed in real life until I hand it to you";
+            } else {
+              const lockedMsg =
+                state.config.lockedEnvelopeMessage ||
+                "A little patience, madam — this one stays a secret until I'm right there to hand it to you myself.";
+              const lockedSub =
+                state.config.lockedEnvelopeSubtext ||
+                "Locked until I hand it to you in person";
+              el.hintNumber.textContent = `ENVELOPE ${num} OF 24 • SEALED SECRET`;
+              el.hintText.textContent = `"${lockedMsg}"`;
+              el.hintSubtext.textContent = lockedSub;
+            }
+
+            el.hintBanner.classList.remove("hidden");
+            el.hintBanner.classList.remove("animate-pop");
+            void el.hintBanner.offsetWidth;
+            el.hintBanner.classList.add("animate-pop");
+          });
+
+          el.miniGrid.appendChild(btn);
+        }
+      }
+
+      /* =====================================================================
+         CHOREOGRAPHED 3D ENVELOPE OPENING SEQUENCE
+      ===================================================================== */
+      function openEnvelopeSequence() {
+        if (state.isOpened || state.isAnimating) return;
+        state.isAnimating = true;
+
+        playEnvelopeOpenSound();
+
+        // Step 1: Stop floating & break the wax seal
+        el.envelopeFloat.classList.add("stop-float");
+        el.envelopeBox.classList.add("is-opening", "seal-broken");
+
+        // Step 2: Open 3D top flap smoothly
+        setTimeout(() => {
+          el.envelopeBox.classList.add("flap-open");
+        }, 190);
+
+        // Step 3: Drop flap z-index behind card mid-swing, slide letter upward & float slow hearts
+        setTimeout(() => {
+          el.envelopeBox.classList.add("flap-behind", "letter-rising");
+          launchFloatingHearts();
+        }, 620);
+
+        // Step 4: Dismiss envelope gracefully & reveal full luxury birthday card
+        setTimeout(() => {
+          el.envelopeStage.classList.add("is-dismissed");
+          el.cardStage.classList.remove("hidden");
+
+          // Trigger smooth entrance on next animation frame
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.cardStage.classList.add("is-visible");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            });
+          });
+
+          state.isOpened = true;
+          state.isAnimating = false;
+        }, 1520);
+      }
+
+      function replayEnvelopeSequence() {
+        if (state.isAnimating) return;
+
+        // Reset card visibility
+        el.cardStage.classList.remove("is-visible");
+        setTimeout(() => {
+          el.cardStage.classList.add("hidden");
+          el.hintBanner.classList.add("hidden");
+
+          // Clear active selection on mini envelopes
+          el.miniGrid.querySelectorAll(".mini-env-btn").forEach((b) =>
+            b.classList.remove("is-active")
+          );
+
+          // Reset envelope classes cleanly
+          el.envelopeBox.classList.remove(
+            "is-opening",
+            "seal-broken",
+            "flap-open",
+            "flap-behind",
+            "letter-rising"
+          );
+          el.envelopeStage.classList.remove("is-dismissed");
+          el.envelopeFloat.classList.remove("stop-float");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+
+          state.isOpened = false;
+        }, 380);
+      }
+
+      /* =====================================================================
+         CREATOR CUSTOMIZE STUDIO & CLEAN FINAL HTML EXPORTER
+      ===================================================================== */
+      function populateCreatorForm() {
+        const c = state.config;
+        el.inputRecipient.value = c.recipientName || "";
+        el.inputSender.value = c.senderName || "";
+        el.inputEnvTitle.value = c.envelopeTitle || "";
+        el.inputCardHeading.value = c.cardHeading || "";
+        el.inputCardMessage.value = c.cardMessage || "";
+        el.inputCardClosing.value = c.cardClosing || "";
+        el.inputSneakSubtitle.value = c.sneakPeekSubtitle || "";
+        el.inputLockedMsg.value = c.lockedEnvelopeMessage || "";
+      }
+
+      function readCreatorFormIntoState() {
+        const prevRecipient = state.config.recipientName;
+        state.config.recipientName = el.inputRecipient.value.trim() || "My Love";
+        state.config.senderName = el.inputSender.value.trim() || "Yours Always";
+        state.config.envelopeTitle = el.inputEnvTitle.value.trim() || "For You, On Your 24th";
+
+        let heading = el.inputCardHeading.value.trim();
+        // Auto-update default heading if user changed her name but didn't manually edit heading
+        if (
+          heading === `Happy 24th Birthday, ${prevRecipient}` &&
+          state.config.recipientName !== prevRecipient
+        ) {
+          heading = `Happy 24th Birthday, ${state.config.recipientName}`;
+          el.inputCardHeading.value = heading;
+        }
+        state.config.cardHeading = heading || `Happy 24th Birthday, ${state.config.recipientName}`;
+        state.config.cardMessage = el.inputCardMessage.value.trim();
+        state.config.cardClosing = el.inputCardClosing.value.trim();
+        state.config.sneakPeekSubtitle = el.inputSneakSubtitle.value.trim();
+        state.config.lockedEnvelopeMessage = el.inputLockedMsg.value.trim();
+      }
+
+      function openCreatorModal() {
+        populateCreatorForm();
+        el.creatorModal.classList.remove("hidden");
+        el.creatorModal.classList.add("flex");
+      }
+
+      function closeCreatorModal() {
+        el.creatorModal.classList.add("hidden");
+        el.creatorModal.classList.remove("flex");
+      }
+
+      /**
+       * Generates a pristine, ready-to-send single-file index.html
+       * with all custom text and the Customize button hidden!
+       */
+      function buildCleanExportHtml() {
+        readCreatorFormIntoState();
+
+        const exportConfig = JSON.parse(JSON.stringify(state.config));
+        exportConfig.showCreatorButton = false; // Hide setup UI for her!
+
+        // Clone the document and strip dynamic runtime mutations
+        const docClone = document.documentElement.cloneNode(true);
+
+        // 1. Remove runtime Tailwind <style> tags (Tailwind CDN will regenerate cleanly on load)
+        const headStyles = docClone.querySelectorAll("head style");
+        headStyles.forEach((styleTag) => {
+          if (styleTag.id !== "envelope-styles") {
+            styleTag.remove();
+          }
+        });
+
+        // 2. Replace #gift-config with the new personalized configuration
+        const configScript = docClone.querySelector("#gift-config");
+        if (configScript) {
+          configScript.textContent = `\n    window.GIFT_CONFIG = ${JSON.stringify(
+            exportConfig,
+            null,
+            6
+          )};\n  `;
+        }
+
+        // 3. Reset dynamic DOM states to pristine sealed envelope state
+        const envStage = docClone.querySelector("#envelope-stage");
+        if (envStage) envStage.className = "envelope-scene";
+
+        const envFloat = docClone.querySelector("#envelope-float");
+        if (envFloat) envFloat.className = "envelope-float";
+
+        const envBox = docClone.querySelector("#envelope-box");
+        if (envBox) envBox.className = "envelope-container";
+
+        const cStage = docClone.querySelector("#card-stage");
+        if (cStage) cStage.className = "card-scene hidden";
+
+        const mGrid = docClone.querySelector("#mini-envelopes-grid");
+        if (mGrid) mGrid.innerHTML = "";
+
+        const hBanner = docClone.querySelector("#hint-banner");
+        if (hBanner) hBanner.classList.add("hidden");
+
+        const cTrigger = docClone.querySelector("#creator-trigger");
+        if (cTrigger) cTrigger.classList.add("hidden");
+
+        const cModal = docClone.querySelector("#creator-modal");
+        if (cModal) {
+          cModal.classList.add("hidden");
+          cModal.classList.remove("flex");
+        }
+
+        const tBox = docClone.querySelector("#toast-box");
+        if (tBox) {
+          tBox.textContent = "";
+          tBox.classList.add("hidden");
+        }
+
+        // Update title tag
+        const titleEl = docClone.querySelector("title");
+        if (titleEl) {
+          titleEl.textContent = `${exportConfig.cardHeading} • Open When Envelope`;
+        }
+
+        return "<!DOCTYPE html>\n" + docClone.outerHTML;
+      }
+
+      /* =====================================================================
+         EVENT LISTENERS
+      ===================================================================== */
+      // Open envelope via click/tap or Enter/Space key
+      el.envelopeBox.addEventListener("click", openEnvelopeSequence);
+      el.openPromptBtn.addEventListener("click", openEnvelopeSequence);
+      el.envelopeBox.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          openEnvelopeSequence();
+        }
+      });
+
+      // Replay envelope animation
+      el.replayBtn.addEventListener("click", replayEnvelopeSequence);
+
+      // Sound toggle
+      el.soundToggle.addEventListener("click", () => {
+        state.soundEnabled = !state.soundEnabled;
+        el.soundIconOn.classList.toggle("hidden", !state.soundEnabled);
+        el.soundIconOff.classList.toggle("hidden", state.soundEnabled);
+        el.soundLabel.textContent = state.soundEnabled ? "Sound On" : "Muted";
+      });
+
+      // Creator modal triggers
+      el.creatorTrigger.addEventListener("click", openCreatorModal);
+      el.closeCreatorModal.addEventListener("click", closeCreatorModal);
+      el.creatorModal.addEventListener("click", (e) => {
+        if (e.target === el.creatorModal) closeCreatorModal();
+      });
+
+      // Apply & Preview Live
+      el.applyPreviewBtn.addEventListener("click", () => {
+        readCreatorFormIntoState();
+        renderAllText();
+        renderMiniEnvelopes();
+        closeCreatorModal();
+        showToast("Updated! Tap the envelope to preview your changes.");
+      });
+
+      // Download Final index.html
+      el.downloadFinalHtmlBtn.addEventListener("click", () => {
+        try {
+          const finalHtml = buildCleanExportHtml();
+          const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement("a");
+          link.href = url;
+          link.download = "index.html";
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          setTimeout(() => URL.revokeObjectURL(url), 2000);
+
+          showToast("Downloaded index.html! Ready to upload and share with her.", 4800);
+        } catch (err) {
+          showToast("Could not trigger download here—use 'Copy Final HTML' instead!", 4500);
+        }
+      });
+
+      // Copy Final HTML (iFrame-safe using execCommand)
+      el.copyFinalHtmlBtn.addEventListener("click", () => {
+        try {
+          const finalHtml = buildCleanExportHtml();
+          const ta = document.createElement("textarea");
+          ta.value = finalHtml;
+          ta.style.position = "fixed";
+          ta.style.top = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          showToast("Final HTML copied! Paste into a file named index.html.", 4500);
+        } catch (err) {
+          showToast("Copy failed—please use the Download Final index.html button.", 4000);
+        }
+      });
+
+      // Handle window resize smoothly
+      window.addEventListener("resize", resizeCanvases);
+
+      /* =====================================================================
+         INITIALIZATION ON PAGE LOAD
+      ===================================================================== */
+      window.onload = function () {
+        resizeCanvases();
+        renderAllText();
+        renderMiniEnvelopes();
+        animateAmbient();
+      };
+    })();
+  </script>
+
+</body></html>
